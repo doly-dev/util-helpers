@@ -78,11 +78,8 @@ class AsyncMemo<DataType = any> {
       ...options
     };
 
-    if (opts.persisted) {
-      const data = this.cache.get(key);
-      if (data) {
-        return Promise.resolve(data);
-      }
+    if (opts.persisted && this.cache.has(key)) {
+      return Promise.resolve(this.cache.get(key) as DataType);
     }
 
     if (!this.promiseCache[key]) {
